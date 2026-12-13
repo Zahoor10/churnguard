@@ -1,0 +1,239 @@
+{
+  "model": "gradient_boosting",
+  "threshold": 0.24,
+  "default_threshold_scores": {
+    "threshold": 0.5,
+    "accuracy": 0.8057,
+    "precision": 0.6787,
+    "recall": 0.5054,
+    "f1": 0.5794,
+    "roc_auc": 0.845,
+    "true_positive": 188,
+    "false_positive": 89,
+    "false_negative": 184,
+    "true_negative": 944
+  },
+  "test": {
+    "threshold": 0.24,
+    "accuracy": 0.7402,
+    "precision": 0.5058,
+    "recall": 0.8172,
+    "f1": 0.6249,
+    "roc_auc": 0.845,
+    "true_positive": 304,
+    "false_positive": 297,
+    "false_negative": 68,
+    "true_negative": 736
+  },
+  "all_models_test": {
+    "logistic_regression": {
+      "threshold": 0.53,
+      "accuracy": 0.7495,
+      "precision": 0.5183,
+      "recall": 0.7608,
+      "f1": 0.6166,
+      "roc_auc": 0.8428,
+      "true_positive": 283,
+      "false_positive": 263,
+      "false_negative": 89,
+      "true_negative": 770
+    },
+    "random_forest": {
+      "threshold": 0.48,
+      "accuracy": 0.7673,
+      "precision": 0.5413,
+      "recall": 0.793,
+      "f1": 0.6434,
+      "roc_auc": 0.848,
+      "true_positive": 295,
+      "false_positive": 250,
+      "false_negative": 77,
+      "true_negative": 783
+    },
+    "gradient_boosting": {
+      "threshold": 0.24,
+      "accuracy": 0.7402,
+      "precision": 0.5058,
+      "recall": 0.8172,
+      "f1": 0.6249,
+      "roc_auc": 0.845,
+      "true_positive": 304,
+      "false_positive": 297,
+      "false_negative": 68,
+      "true_negative": 736
+    }
+  },
+  "validation": {
+    "logistic_regression": {
+      "threshold": 0.53,
+      "accuracy": 0.7692,
+      "precision": 0.5433,
+      "recall": 0.7951,
+      "f1": 0.6455,
+      "roc_auc": 0.8513,
+      "true_positive": 295,
+      "false_positive": 248,
+      "false_negative": 76,
+      "true_negative": 785
+    },
+    "random_forest": {
+      "threshold": 0.48,
+      "accuracy": 0.7785,
+      "precision": 0.557,
+      "recall": 0.7898,
+      "f1": 0.6533,
+      "roc_auc": 0.8574,
+      "true_positive": 293,
+      "false_positive": 233,
+      "false_negative": 78,
+      "true_negative": 800
+    },
+    "gradient_boosting": {
+      "threshold": 0.24,
+      "accuracy": 0.7564,
+      "precision": 0.5245,
+      "recall": 0.8383,
+      "f1": 0.6452,
+      "roc_auc": 0.8579,
+      "true_positive": 311,
+      "false_positive": 282,
+      "false_negative": 60,
+      "true_negative": 751
+    }
+  },
+  "thresholds": {
+    "logistic_regression": 0.53,
+    "random_forest": 0.48,
+    "gradient_boosting": 0.24
+  },
+  "cross_validation": {
+    "logistic_regression": {
+      "mean_roc_auc": 0.8434,
+      "std": 0.0137
+    },
+    "random_forest": {
+      "mean_roc_auc": 0.8428,
+      "std": 0.0136
+    },
+    "gradient_boosting": {
+      "mean_roc_auc": 0.8435,
+      "std": 0.015
+    }
+  },
+  "features": {
+    "numeric": [
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges"
+    ],
+    "binary": [
+      "SeniorCitizen"
+    ],
+    "categorical": [
+      "gender",
+      "Partner",
+      "Dependents",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod"
+    ],
+    "encoded_columns": 45
+  },
+  "top_features": [
+    {
+      "feature": "Contract_Month-to-month",
+      "weight": 0.3369,
+      "share": 0.3369
+    },
+    {
+      "feature": "tenure",
+      "weight": 0.1309,
+      "share": 0.1309
+    },
+    {
+      "feature": "TotalCharges",
+      "weight": 0.1117,
+      "share": 0.1117
+    },
+    {
+      "feature": "MonthlyCharges",
+      "weight": 0.1014,
+      "share": 0.1014
+    },
+    {
+      "feature": "TechSupport_No",
+      "weight": 0.0657,
+      "share": 0.0657
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "weight": 0.0633,
+      "share": 0.0633
+    },
+    {
+      "feature": "OnlineSecurity_No",
+      "weight": 0.0575,
+      "share": 0.0575
+    },
+    {
+      "feature": "PaymentMethod_Electronic check",
+      "weight": 0.0433,
+      "share": 0.0433
+    },
+    {
+      "feature": "MultipleLines_No",
+      "weight": 0.014,
+      "share": 0.014
+    },
+    {
+      "feature": "SeniorCitizen",
+      "weight": 0.0124,
+      "share": 0.0124
+    },
+    {
+      "feature": "PaperlessBilling_Yes",
+      "weight": 0.0101,
+      "share": 0.0101
+    },
+    {
+      "feature": "PaperlessBilling_No",
+      "weight": 0.008,
+      "share": 0.008
+    }
+  ],
+  "data": {
+    "rows": 7021,
+    "columns": 20,
+    "churn_rate": 0.2645,
+    "churners": 1857,
+    "avg_tenure_months": 32.5,
+    "avg_monthly_charges": 64.85,
+    "month_to_month_share": 0.5488,
+    "cleaning": {
+      "rows_in": 7043,
+      "total_charges_blank": 11,
+      "total_charges_filled": 11,
+      "duplicate_rows_dropped": 22,
+      "rows_out": 7021,
+      "churn_rate": 0.2645,
+      "missing_values_left": 0
+    }
+  },
+  "split": {
+    "train": 4212,
+    "validation": 1404,
+    "test": 1405
+  },
+  "random_state": 42,
+  "trained_at_utc": "2026-12-10T05:39:15Z",
+  "train_seconds": 14.8
+}

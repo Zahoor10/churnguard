@@ -1,0 +1,9 @@
+{
+  "model": "gradient_boosting",
+  "thresholds": {
+    "logistic_regression": 0.53,
+    "random_forest": 0.48,
+    "gradient_boosting": 0.24
+  },
+  "version": "1.0.0"
+}

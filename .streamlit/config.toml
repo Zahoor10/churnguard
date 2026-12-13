@@ -1,0 +1,17 @@
+# Makes the demo look like the rest of the project rather than default Streamlit.
+[theme]
+primaryColor = "#73a89a"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4efec"
+textColor = "#251f21"
+font = "sans serif"
+
+[client]
+toolbarMode = "viewer"
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true

@@ -1,0 +1,21 @@
+# Core data and modelling
+pandas==2.3.3
+numpy==2.3.3
+scikit-learn==1.7.2
+joblib==1.5.2
+
+# API
+fastapi==0.121.1
+uvicorn==0.38.0
+pydantic==2.12.4
+
+# Demo UI
+streamlit==1.51.0
+requests==2.32.5
+
+# Plots
+matplotlib==3.10.7
+
+# Tests
+pytest==9.0.1
+httpx==0.28.1
