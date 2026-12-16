@@ -11,6 +11,10 @@ a service another program can call.
 
 ## Results
 
+Every number in the tables below is in `models/metrics.json`, and re-running
+`python -m churn.train` reproduces that file exactly, apart from the training time
+itself. The split is 4,212 customers to train, 1,404 to validate, 1,405 held out.
+
 Chosen model: **gradient boosting**, because it had the best ROC AUC on the
 validation split (0.858, against 0.851 for logistic regression and
 0.857 for the random forest). Everything in the table below is measured once, on the
@@ -95,7 +99,7 @@ data/telco_churn.csv
         |               pass SeniorCitizen through, one-hot the 15
         |               categorical ones (45 encoded columns)
         v
-  churn/train.py        64/16/20 stratified split
+  churn/train.py        60/20/20 stratified split
         |               5-fold CV on train, fit, tune the threshold on validation,
         |               pick the model on validation ROC AUC,
         |               then score the test set exactly once
