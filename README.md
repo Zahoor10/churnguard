@@ -92,7 +92,8 @@ data/telco_churn.csv
         |               Yes/No -> 1/0, drop customerID and duplicate rows
         v
   churn/features.py     ColumnTransformer: scale the 3 numeric columns,
-        |               one-hot the 15 categorical ones (45 columns out)
+        |               pass SeniorCitizen through, one-hot the 15
+        |               categorical ones (45 encoded columns)
         v
   churn/train.py        64/16/20 stratified split
         |               5-fold CV on train, fit, tune the threshold on validation,
@@ -112,7 +113,7 @@ Everything the preprocessor learns is fitted inside the pipeline, on the
 training fold only. That is what stops the scaler and the encoder from peeking
 at validation and test rows.
 
-## Quickstart
+## Run it
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -197,10 +198,10 @@ python -m pytest
 * `tests/test_api.py`: the endpoints answer through FastAPI's test client, and
   bad payloads get 422s (unknown category, out-of-range tenure, extra field).
 
-## Project layout
+## Layout
 
 ```
-churn-prediction/
+churnguard/
 ├── churn/                 importable package, no web code in it
 │   ├── config.py          paths, column names, API field map
 │   ├── data.py            load, clean, split
@@ -219,7 +220,14 @@ churn-prediction/
 ├── reports/               the figures
 ├── docs/screenshots/      the UI as it actually runs
 ├── requirements.txt
-└── run.sh
+├── run.sh                 both processes on one machine
+├── Dockerfile             one container, API plus UI, built on python:3.12-slim
+├── start-cloud.sh         the container entry point: API on localhost, UI on $PORT
+├── render.yaml            Render blueprint (free plan, Singapore)
+├── .streamlit/config.toml Streamlit theme and headless settings
+├── .env.example
+├── pytest.ini
+└── README.md
 ```
 
 ## Decisions worth defending
@@ -279,3 +287,5 @@ cleaning notes.
    the real cost of a retention offer against the value of a saved customer.
 3. Add per-customer explanations with SHAP, so a support agent sees why an
    account is flagged instead of only how likely it is.
+
+MIT licensed. See [LICENSE](LICENSE).
